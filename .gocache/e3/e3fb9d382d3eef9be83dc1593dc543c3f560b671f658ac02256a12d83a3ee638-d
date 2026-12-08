@@ -1,0 +1,24 @@
+=== RUN   TestZZAcceptanceNarrative
+    zz_acceptance_audit_test.go:44: == before modification: paged read sequence (MaxBatch=3) ==
+    zz_acceptance_audit_test.go:53: before page 0: entries=[file-00 file-01 file-02] next.Offset=3 gen=1 eof=false
+    zz_acceptance_audit_test.go:53: before page 1: entries=[file-03 file-04] next.Offset=5 gen=1 eof=true
+    zz_acceptance_audit_test.go:59: BEFORE sequence: [file-00 file-01 file-02 file-03 file-04]
+    zz_acceptance_audit_test.go:63: walker mid-walk page: [file-00 file-01 file-02] cookie={DirID:catalog Generation:1 Offset:3 Stream:2}
+    zz_acceptance_audit_test.go:69: AddEntry file-05 -> generation 2
+    zz_acceptance_audit_test.go:76: walker position after stale failure: {DirID:catalog Generation:2 Offset:0 Stream:2}
+    zz_acceptance_audit_test.go:78: == after invalidation: restart from start, paged at MaxBatch=3 ==
+    zz_acceptance_audit_test.go:87: after  page 0: entries=[file-00 file-01 file-02] next.Offset=3 gen=2 eof=false
+    zz_acceptance_audit_test.go:87: after  page 1: entries=[file-03 file-04 file-05] next.Offset=6 gen=2 eof=true
+    zz_acceptance_audit_test.go:93: AFTER full restart sequence: [file-00 file-01 file-02 file-03 file-04 file-05]
+    zz_acceptance_audit_test.go:129: CROSS-STREAM rejection counts over 6 attempts: map[foreign:6]
+    zz_acceptance_audit_test.go:132: owner A full drain after foreign rejections: [file-00 file-01 file-02 file-03 file-04 file-05]
+    zz_acceptance_audit_test.go:133: owner B full drain after foreign rejections: [file-00 file-01 file-02 file-03 file-04 file-05]
+    zz_acceptance_audit_test.go:139: owner final positions A={DirID:catalog Generation:2 Offset:3 Stream:3} B={DirID:catalog Generation:2 Offset:3 Stream:4}
+    zz_acceptance_audit_test.go:143: final stats: {Directories:1 Entries:6 Streams:4 OpenStreams:4 Reads:11 StaleReads:1 ClosedStreams:0}
+--- PASS: TestZZAcceptanceNarrative (0.00s)
+=== RUN   TestZZAcceptanceEdgeCases
+--- PASS: TestZZAcceptanceEdgeCases (0.00s)
+=== RUN   TestZZAcceptanceConcurrent
+--- PASS: TestZZAcceptanceConcurrent (0.06s)
+PASS
+ok  	gsb/batch66-go-safety-sys-07/tests	1.077s

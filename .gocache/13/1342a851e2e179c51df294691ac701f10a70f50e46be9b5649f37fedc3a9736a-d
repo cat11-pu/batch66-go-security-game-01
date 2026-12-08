@@ -1,0 +1,32 @@
+=== RUN   TestCreateDirValidatesInputAndRejectsDuplicates
+--- PASS: TestCreateDirValidatesInputAndRejectsDuplicates (0.00s)
+=== RUN   TestOpenAndFirstReadUseCurrentGeneration
+--- PASS: TestOpenAndFirstReadUseCurrentGeneration (0.00s)
+=== RUN   TestReadReachesEOFAndKeepsTerminalCookie
+--- PASS: TestReadReachesEOFAndKeepsTerminalCookie (0.00s)
+=== RUN   TestReadRejectsForeignAndBackwardCookies
+--- PASS: TestReadRejectsForeignAndBackwardCookies (0.00s)
+=== RUN   TestReadEnforcesBatchBudget
+--- PASS: TestReadEnforcesBatchBudget (0.00s)
+=== RUN   TestDirectoryModificationStalesOutstandingCookie
+--- PASS: TestDirectoryModificationStalesOutstandingCookie (0.00s)
+=== RUN   TestStaleReadRestartsWithoutSkippingOrDuplicating
+--- PASS: TestStaleReadRestartsWithoutSkippingOrDuplicating (0.00s)
+=== RUN   TestCookieIsValidForOneStreamOnly
+--- PASS: TestCookieIsValidForOneStreamOnly (0.00s)
+=== RUN   TestCloseInvalidatesStreamAndItsCookies
+--- PASS: TestCloseInvalidatesStreamAndItsCookies (0.00s)
+=== RUN   TestSeekMovesForwardOnly
+--- PASS: TestSeekMovesForwardOnly (0.00s)
+=== RUN   TestOpenStreamsAdvanceIndependently
+--- PASS: TestOpenStreamsAdvanceIndependently (0.00s)
+=== RUN   TestGenerationCapRejectsFurtherChanges
+--- PASS: TestGenerationCapRejectsFurtherChanges (0.00s)
+=== RUN   TestRemoveEntryAdvancesGenerationAndRejectsUnknownNames
+--- PASS: TestRemoveEntryAdvancesGenerationAndRejectsUnknownNames (0.00s)
+=== RUN   TestSnapshotRestoreResumesStreamPosition
+--- PASS: TestSnapshotRestoreResumesStreamPosition (0.00s)
+=== RUN   TestRestoreRejectsMalformedSnapshotAndKeepsState
+--- PASS: TestRestoreRejectsMalformedSnapshotAndKeepsState (0.00s)
+PASS
+ok  	gsb/batch66-go-safety-sys-07/tests	0.003s
